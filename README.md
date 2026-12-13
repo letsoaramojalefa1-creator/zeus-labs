@@ -1,0 +1,2 @@
+# ZEUS Labs
+Static learning beta with 22 guided rooms, browser-local progress and activity journal, quizzes, hints, badges, streaks and completion certificates. No production authentication or live labs. Do not enter passwords or personal secrets. To publish, select Settings > Pages > Deploy from a branch > main > /(root). For production, configure a managed authentication and database provider with row-level access policies, server-side assessment and email delivery. PWA installation requires HTTPS and browser support.
