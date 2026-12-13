@@ -1,0 +1,14 @@
+/* ZEUS interaction controller. Delegation works across route re-renders. */
+(()=>{"use strict";
+const reduce=window.matchMedia("(prefers-reduced-motion: reduce)"),fine=window.matchMedia("(hover: hover) and (pointer: fine)");
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+let drag=null,hoverCard=null;
+function rotate(model,dx,dy,reset=false){if(!model)return;let rx=reset?-21:Number(model.dataset.rx||-21)+dy,ry=reset?-34:Number(model.dataset.ry||-34)+dx;rx=clamp(rx,-70,70);ry=((ry+180)%360+360)%360-180;model.dataset.rx=rx;model.dataset.ry=ry;model.style.setProperty("--rx",rx+"deg");model.style.setProperty("--ry",ry+"deg")}
+function clearCard(el){if(!el)return;el.style.setProperty("--tilt-x","0deg");el.style.setProperty("--tilt-y","0deg")}
+document.addEventListener("pointerdown",e=>{let m=e.target.closest(".z-model");if(!m||e.button!==0)return;drag={m,x:e.clientX,y:e.clientY,id:e.pointerId};m.classList.add("dragging");m.parentElement.classList.add("dragging");try{m.setPointerCapture(e.pointerId)}catch{}e.preventDefault()});
+document.addEventListener("pointermove",e=>{if(drag&&drag.id===e.pointerId){rotate(drag.m,(e.clientX-drag.x)*.8,-(e.clientY-drag.y)*.6);drag.x=e.clientX;drag.y=e.clientY;return}if(reduce.matches||!fine.matches)return;let hero=e.target.closest(".platform-hero");if(hero){let r=hero.getBoundingClientRect();hero.style.setProperty("--light-x",clamp((e.clientX-r.left)/r.width*100,0,100)+"%");hero.style.setProperty("--light-y",clamp((e.clientY-r.top)/r.height*100,0,100)+"%")}let el=e.target.closest(".z-gloss");if(hoverCard!==el){clearCard(hoverCard);hoverCard=el}if(!el)return;let r=el.getBoundingClientRect(),x=clamp((e.clientX-r.left)/r.width,0,1),y=clamp((e.clientY-r.top)/r.height,0,1);el.style.setProperty("--tilt-x",(2-y*4)+"deg");el.style.setProperty("--tilt-y",(x*4-2)+"deg");el.style.setProperty("--shine-x",x*100+"%");el.style.setProperty("--shine-y",y*100+"%")},{passive:true});
+function end(e){if(drag&&drag.id===e.pointerId){drag.m.classList.remove("dragging");drag.m.parentElement.classList.remove("dragging");drag=null}}
+document.addEventListener("pointerup",end);document.addEventListener("pointercancel",end);document.addEventListener("pointerout",e=>{if(hoverCard&&!hoverCard.contains(e.relatedTarget)){clearCard(hoverCard);hoverCard=null}});
+document.addEventListener("click",e=>{let btn=e.target.closest("[data-rotate]");if(!btn)return;let model=btn.closest(".z-stage").querySelector(".z-model"),v=btn.dataset.rotate;if(v==="reset")rotate(model,0,0,true);else rotate(model,v==="left"?-35:35,0)});
+document.addEventListener("keydown",e=>{let model=e.target.closest(".z-model");if(!model)return;const keys={ArrowLeft:[-20,0],ArrowRight:[20,0],ArrowUp:[0,-15],ArrowDown:[0,15]};if(keys[e.key]){e.preventDefault();rotate(model,...keys[e.key])}else if(e.key==="Home"){e.preventDefault();rotate(model,0,0,true)}});
+})();
