@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 460" role="img" aria-label="Bolt, the ZEUS Labs robotic bunny"><defs>
+<radialGradient id="shell" cx=".32" cy=".22" r=".86"><stop stop-color="#fff"/><stop offset=".22" stop-color="#e8f2ff"/><stop offset=".52" stop-color="#a7c7ff"/><stop offset=".82" stop-color="#5175be"/><stop offset="1" stop-color="#203974"/></radialGradient>
+<radialGradient id="blue" cx=".32" cy=".18" r=".85"><stop stop-color="#8ebaff"/><stop offset=".23" stop-color="#3b78ff"/><stop offset=".65" stop-color="#1745c7"/><stop offset="1" stop-color="#081c63"/></radialGradient>
+<linearGradient id="gold" x1="0" y1="0" x2=".85" y2="1"><stop stop-color="#fff5b5"/><stop offset=".3" stop-color="#ffdf45"/><stop offset=".65" stop-color="#ffb917"/><stop offset="1" stop-color="#a56505"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2=".4" y2="1"><stop stop-color="#2a4381"/><stop offset=".45" stop-color="#101d40"/><stop offset="1" stop-color="#030c20"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#467cff" stop-opacity=".48"/><stop offset="1" stop-color="#467cff" stop-opacity="0"/></radialGradient>
+<filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+</defs><ellipse cx="200" cy="235" rx="193" ry="205" fill="url(#halo)"/><ellipse cx="204" cy="429" rx="105" ry="13" fill="#00081d" opacity=".65" filter="url(#shadow)"/>
+<!-- sculpted long ears with inset amber light strips -->
+<g transform="rotate(-13 143 146)"><rect x="106" y="20" width="70" height="162" rx="35" fill="url(#blue)" stroke="#9ec3ff" stroke-width="1.5"/><rect x="115" y="25" width="51" height="150" rx="25" fill="url(#shell)"/><rect x="128" y="42" width="25" height="116" rx="13" fill="#1c3675"/><rect x="135" y="50" width="11" height="96" rx="5.5" fill="url(#gold)" filter="url(#glow)"/><path d="M120 58Q117 87 122 113" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".75"/></g>
+<g transform="rotate(14 250 147)"><rect x="216" y="13" width="70" height="165" rx="35" fill="url(#blue)" stroke="#9ec3ff" stroke-width="1.5"/><rect x="225" y="18" width="51" height="153" rx="25" fill="url(#shell)"/><rect x="238" y="35" width="25" height="119" rx="13" fill="#1c3675"/><rect x="245" y="43" width="11" height="99" rx="5.5" fill="url(#gold)" filter="url(#glow)"/></g>
+<!-- body, tail, hands and feet -->
+<ellipse cx="282" cy="350" rx="34" ry="37" fill="url(#shell)" stroke="#a8c7ff"/>
+<ellipse cx="198" cy="347" rx="90" ry="83" fill="url(#blue)" stroke="#90b2ff" stroke-width="1.6"/>
+<ellipse cx="197" cy="349" rx="56" ry="56" fill="url(#shell)" stroke="#b6d4ff"/>
+<path d="M204 313L173 355H197L189 383L226 337H204L217 313Z" fill="url(#gold)" stroke="#a97608" stroke-width="1.5"/>
+<g transform="rotate(22 110 335)"><ellipse cx="110" cy="335" rx="26" ry="44" fill="url(#shell)" stroke="#9fbcf2"/><path d="M89 342Q109 354 131 342" stroke="#5279bd" stroke-width="3" fill="none"/></g>
+<g transform="rotate(-32 285 326)"><ellipse cx="285" cy="326" rx="26" ry="43" fill="url(#shell)" stroke="#9fbcf2"/><path d="M263 335Q286 347 306 335" stroke="#5279bd" stroke-width="3" fill="none"/></g>
+<ellipse cx="146" cy="406" rx="47" ry="24" fill="url(#shell)" stroke="#a9c9ff"/><ellipse cx="248" cy="406" rx="47" ry="24" fill="url(#shell)" stroke="#a9c9ff"/><path d="M118 412Q145 426 173 413M220 413Q248 426 276 412" stroke="#3459a5" stroke-width="3" fill="none"/>
+<!-- head and polished face visor -->
+<ellipse cx="200" cy="213" rx="121" ry="103" fill="url(#blue)" stroke="#8bb3ff" stroke-width="2"/>
+<ellipse cx="196" cy="204" rx="114" ry="96" fill="url(#shell)" stroke="#d4e5ff" stroke-width="2"/>
+<ellipse cx="85" cy="218" rx="16" ry="30" fill="url(#blue)" stroke="#93b7ff"/><ellipse cx="310" cy="218" rx="16" ry="30" fill="url(#blue)" stroke="#93b7ff"/>
+<path d="M108 153Q197 116 288 154Q314 170 308 222Q301 265 251 277Q195 291 140 277Q92 262 87 222Q81 171 108 153Z" fill="url(#glass)" stroke="#345ca7" stroke-width="4"/>
+<path d="M103 170Q194 137 287 169" fill="none" stroke="#a7cfff" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+<g fill="#ffdf45" filter="url(#glow)"><rect x="130" y="190" width="32" height="44" rx="16"/><rect x="230" y="190" width="32" height="44" rx="16"/><path d="M183 246Q196 258 210 246" stroke="#ffe676" stroke-width="5" stroke-linecap="round" fill="none"/></g>
+<g fill="#fff7d9"><ellipse cx="140" cy="200" rx="5" ry="7"/><ellipse cx="240" cy="200" rx="5" ry="7"/></g>
+<path d="M187 235Q196 229 205 235L196 242Z" fill="#ffe675"/>
+<path d="M111 238l13 2m-12 5 12 2m147-9-13 2m12 5-12 2" stroke="#77b1ff" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+<path d="M132 131Q196 105 250 130" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+</svg>
